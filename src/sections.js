@@ -11,7 +11,7 @@ export const SECTIONS = [
     id: 'projects',
     label: 'Projects',
     object: 'Laptop',
-    view: { position: [-0.12, 1.3, -1.72], target: [-0.25, 0.9, -2.62] },
+    view: { position: [-0.15, 1.62, -1.9], target: [-0.25, 0.88, -2.62] },
   },
   {
     id: 'about',
