@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import config from '../portfolio.config.js';
 import { Interactive } from './Interactive.jsx';
 import { FONT, MONO, roundRect, useCanvasTexture } from './textures.js';
@@ -114,94 +113,6 @@ export function Phone(props) {
         <planeGeometry args={[0.07, 0.148]} />
         <meshStandardMaterial map={screen} emissiveMap={screen} emissive="#ffffff" emissiveIntensity={0.8} />
       </mesh>
-    </Interactive>
-  );
-}
-
-/* ─────────────── Bookshelf → About ─────────────── */
-
-const BOOK_COLORS = ['#c0504d', '#4f6d8a', '#e3b04b', '#5b8c5a', '#8e6c8a', '#d9895b', '#3d4a5c', '#b9a68c'];
-
-function seeded(seed) {
-  let s = seed;
-  return () => {
-    s = (s * 16807) % 2147483647;
-    return (s - 1) / 2147483646;
-  };
-}
-
-function useBooks() {
-  return useMemo(() => {
-    const rand = seeded(42);
-    const books = [];
-    const shelfY = [0.08, 0.53, 0.98, 1.43];
-    shelfY.forEach((y, row) => {
-      let x = -0.48;
-      while (x < 0.44) {
-        const w = 0.035 + rand() * 0.04;
-        const hgt = 0.24 + rand() * 0.14;
-        if (row === 2 && x > 0.05 && x < 0.3) {
-          x += 0.3; // gap for the plant
-          continue;
-        }
-        const lean = rand() > 0.9 ? 0.18 : 0;
-        books.push({
-          key: `${row}-${books.length}`,
-          position: [x + w / 2, y + hgt / 2, 0],
-          size: [w, hgt, 0.2 + rand() * 0.05],
-          color: BOOK_COLORS[Math.floor(rand() * BOOK_COLORS.length)],
-          lean,
-        });
-        x += w + 0.004 + (lean ? 0.04 : 0);
-      }
-    });
-    return books;
-  }, []);
-}
-
-export function Bookshelf(props) {
-  const books = useBooks();
-  const wood = <meshStandardMaterial color="#7a5a40" roughness={0.75} />;
-  return (
-    <Interactive id="about" hintAt={[0, 2.08, 0]} {...props}>
-      {/* sides, top, back */}
-      {[-0.56, 0.56].map((x) => (
-        <mesh key={x} castShadow receiveShadow position={[x, 0.95, 0]}>
-          <boxGeometry args={[0.04, 1.9, 0.32]} />
-          {wood}
-        </mesh>
-      ))}
-      <mesh castShadow position={[0, 1.88, 0]}>
-        <boxGeometry args={[1.16, 0.04, 0.32]} />
-        {wood}
-      </mesh>
-      <mesh receiveShadow position={[0, 0.95, -0.15]}>
-        <boxGeometry args={[1.12, 1.9, 0.02]} />
-        <meshStandardMaterial color="#5e4532" roughness={0.85} />
-      </mesh>
-      {[0.04, 0.49, 0.94, 1.39].map((y) => (
-        <mesh key={y} castShadow receiveShadow position={[0, y + 0.02, 0]}>
-          <boxGeometry args={[1.08, 0.04, 0.3]} />
-          {wood}
-        </mesh>
-      ))}
-      {books.map((b) => (
-        <mesh key={b.key} castShadow position={[b.position[0], b.position[1] + 0.02, 0.02]} rotation={[0, 0, b.lean]}>
-          <boxGeometry args={b.size} />
-          <meshStandardMaterial color={b.color} roughness={0.7} />
-        </mesh>
-      ))}
-      {/* small plant on the third shelf */}
-      <group position={[0.2, 1.0, 0.02]}>
-        <mesh castShadow position={[0, 0.06, 0]}>
-          <cylinderGeometry args={[0.06, 0.05, 0.12, 20]} />
-          <meshStandardMaterial color="#e8e2d8" roughness={0.6} />
-        </mesh>
-        <mesh castShadow position={[0, 0.19, 0]}>
-          <icosahedronGeometry args={[0.1, 1]} />
-          <meshStandardMaterial color="#4f8a55" roughness={0.8} flatShading />
-        </mesh>
-      </group>
     </Interactive>
   );
 }
