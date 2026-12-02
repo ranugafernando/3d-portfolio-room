@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "room:build": "blender --background --python blender/build_room.py -- --bake --export",
+    "room:optimize": "gltf-transform resize blender/room.raw.glb blender/room.resized.glb --width 512 --height 512 --pattern \"/nor_gl|_arm_|_rough/\" && gltf-transform optimize blender/room.resized.glb public/room.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify true --simplify-ratio 0.5 --simplify-error 0.0008"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
@@ -16,6 +18,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
     "@vitejs/plugin-react": "^6.3.0",
     "vite": "^8.4.0"
   }
